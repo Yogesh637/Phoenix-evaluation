@@ -5,6 +5,31 @@ app_description = "desc"
 app_email = "yoge@gmail.com"
 app_license = "mit"
 
+doc_events = {
+	"Stock Entry": {
+		"on_submit": "evaluation.events.create_phone.create_phone"
+	}
+}
+doctype_js = {"Work Order" : "public/js/work_order.js"}
+
+extend_doctype_class = {
+    "Quality Inspection": [
+        "evaluation.events.quality_inspection.PhoenixQualityInspection"
+    ]
+}
+scheduler_events = {
+    "cron":{
+        "* 9 * * *":[
+            "evaluation.events.send_pending.send_pending"
+		]
+	}
+    
+}
+jinja = {
+	"methods": "evaluation.events.jinja_method.get_qc_status"
+}
+
+
 # Apps
 # ------------------
 
